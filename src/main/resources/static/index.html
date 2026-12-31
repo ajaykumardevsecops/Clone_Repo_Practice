@@ -1,134 +1,130 @@
-
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		  <meta charset="UTF-8">
-		    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-		      <title>GAMEVAULT | Gaming Store</title>
-		        <link rel="stylesheet" href="style.css">
-				<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-			  <link rel="preconnect" href="https://fonts.googleapis.com">
-			    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-			      <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-				  
-	
-	</head>
-	<body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEVAULT | Gaming Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
 
-		<header class="navbar">
-			  <a href="#" class="logo">GAME<span>VAULT</span></a>
+    <header class="navbar">
+        <a href="#" class="logo">GAME<span>VAULT</span></a>
 
-			    <nav>
-				        <a href="#home">Home</a>
-					    <a href="#games">Games</a>
-					        <a href="#categories">Categories</a>
-						  </nav>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#games">Games</a>
+            <a href="#categories">Categories</a>
+        </nav>
 
-						    <button class="cart-button" onclick="toggleCart()">
-							        🛒 Cart <span id="cart-count">0</span>
-								  </button>
-		</header>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span id="welcome-msg" style="font-size: 0.9rem; font-weight: 600;"></span>
+            
+            <button class="cart-button" onclick="toggleCart()">
+                🛒 Cart <span id="cart-count">0</span>
+            </button>
 
-		<section class="hero" id="home">
-			  <div class="hero-content">
-				      <span class="eyebrow">YOUR ULTIMATE GAMING DESTINATION</span>
-				          <h1>PLAY MORE.<br><span>LIVE LEGENDARY.</span></h1>
-					      <p>Discover legendary games. Build your collection. Experience unlimited adventures.</p>
-					          <a href="#games" class="primary-button">EXPLORE GAMES →</a>
-						    </div>
-		</section>
+            <a href="logout" style="text-decoration: none;">
+                <button type="button" class="cart-button" style="background: #e11d48; color: white; border: none;">
+                    Logout
+                </button>
+            </a>
+        </div>
+    </header>
 
-		<section class="categories" id="categories">
-			  <div class="section-heading">
-				      <h2>EXPLORE COLLECTIONS</h2>
-				          <p>Choose your favourite gaming universe.</p>
-					    </div>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">YOUR ULTIMATE GAMING DESTINATION</span>
+            <h1>PLAY MORE.<br><span>LIVE LEGENDARY.</span></h1>
+            <p>Discover legendary games. Build your collection. Experience unlimited adventures.</p>
+            <a href="#games" class="primary-button">EXPLORE GAMES →</a>
+        </div>
+    </section>
 
-					      <div class="category-list" id="category-list"></div>
-		</section>
+    <section class="categories" id="categories">
+        <div class="section-heading">
+            <h2>EXPLORE COLLECTIONS</h2>
+            <p>Choose your favourite gaming universe.</p>
+        </div>
+        <div class="category-list" id="category-list"></div>
+    </section>
 
-		<main class="games-section" id="games">
-			  <div class="section-heading">
-				      <h2>FEATURED GAME STORE</h2>
-				          <p>Find your next adventure.</p>
-					    </div>
+    <main class="games-section" id="games">
+        <div class="section-heading">
+            <h2>FEATURED GAME STORE</h2>
+            <p>Find your next adventure.</p>
+        </div>
 
-					      <div class="toolbar">
-						          <input type="search" id="search" placeholder="🔍 Search games...">
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="🔍 Search games...">
 
-							      <select id="filter">
-								            <option value="All">All Games</option>
-									          <option value="Need for Speed">Need for Speed</option>
-										        <option value="God of War">God of War</option>
-											      <option value="GTA">Grand Theft Auto</option>
-											            <option value="Red Dead">Red Dead Redemption</option>
-												          <option value="Spider-Man">Spider-Man</option>
-													        <option value="Cyberpunk">Cyberpunk</option>
-														      <option value="Call of Duty">Call of Duty</option>
-														          </select>
+            <select id="filter">
+                <option value="All">All Games</option>
+                <option value="Need for Speed">Need for Speed</option>
+                <option value="God of War">God of War</option>
+                <option value="GTA">Grand Theft Auto</option>
+                <option value="Red Dead">Red Dead Redemption</option>
+                <option value="Spider-Man">Spider-Man</option>
+                <option value="Cyberpunk">Cyberpunk</option>
+                <option value="Call of Duty">Call of Duty</option>
+            </select>
 
-															      <select id="sort">
-																            <option value="default">Sort: Featured</option>
-																	          <option value="low">Price: Low to High</option>
-																		        <option value="high">Price: High to Low</option>
-																			      <option value="az">Name: A to Z</option>
-																			          </select>
-																				    </div>
+            <select id="sort">
+                <option value="default">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="az">Name: A to Z</option>
+            </select>
+        </div>
 
-																				      <div class="results" id="results"></div>
-																				        <div class="game-grid" id="game-grid"></div>
-		</main>
+        <div class="results" id="results"></div>
+        <div class="game-grid" id="game-grid"></div>
+    </main>
 
-		<aside class="cart-panel" id="cart-panel">
-			  <div class="cart-header">
-				      <h2>YOUR CART</h2>
-				          <button onclick="toggleCart()">✕</button>
-					    </div>
+    <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>YOUR CART</h2>
+            <button onclick="toggleCart()">✕</button>
+        </div>
 
-					      <div id="cart-items"></div>
+        <div id="cart-items"></div>
 
-					        <div class="cart-footer">
-							    <div class="total">
-								          <span>Total</span>
-									        <strong id="cart-total">₹0</strong>
-										    </div>
-										        <button class="checkout-button" onclick="checkout()">
-												      PROCEED TO CHECKOUT
-												          </button>
-													      <p class="demo-note">Demo checkout – no payment is collected.</p>
-													        </div>
-		</aside>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total</span>
+                <strong id="cart-total">₹0</strong>
+            </div>
+            <button class="checkout-button" onclick="checkout()">
+                PROCEED TO CHECKOUT
+            </button>
+            <p class="demo-note">Demo checkout – no payment is collected.</p>
+        </div>
+    </aside>
 
-		<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
 
-		<footer>
-			  <a href="#" class="logo">GAME<span>VAULT</span></a>
-			    <p>© 2026 GAMEVAULT. All rights reserved.</p>
-			      <p>Independent game catalogue. Not affiliated with game publishers.</p>
-		</footer>
+    <footer>
+        <a href="#" class="logo">GAME<span>VAULT</span></a>
+        <p>© 2026 GAMEVAULT. All rights reserved.</p>
+        <p>Independent game catalogue. Not affiliated with game publishers.</p>
+    </footer>
 
-		<a href="logout">
-    		<button type="button">Logout</button>
-		</a>
+    <script src="script.js"></script>
+    <script>
+        fetch('api/status')
+            .then(response => response.json())
+            .then(data => {
+                if (data.loggedInUser === 'Guest') {
+                    window.location.href = 'login.html';
+                } else {
+                    document.getElementById('welcome-msg').innerText = '👤 ' + data.loggedInUser;
+                }
+            });
+    </script>
 
-		<script src="script.js"></script>
-
-		<p id="welcome-msg"></p>
-<a href="logout"><button type="button">Logout</button></a>
-
-		<script>
-			fetch('api/status')
-				.then(response => response.json())
-				.then(data => {
-					if (data.loggedInUser === 'Guest') {
-						window.location.href = 'login.html';
-					} else {
-						document.getElementById('welcome-msg').innerText = 'Logged in as: ' + data.loggedInUser;
-					}
-				});
-		</script>
-
-
-	</body>
+</body>
 </html>
-
