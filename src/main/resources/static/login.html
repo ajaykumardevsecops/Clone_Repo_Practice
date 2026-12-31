@@ -1,18 +1,230 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>GameVault - Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAMEVAULT | Player Login</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            /* High-res gaming background with dark gradient overlay */
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25), transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.25), transparent 40%),
+                linear-gradient(135deg, rgba(10, 14, 23, 0.88), rgba(15, 23, 42, 0.94)),
+                url('https://unsplash.com') center/cover no-repeat;
+        }
+
+        /* Subtle animated cyber grid overlay */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 36px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(6, 182, 212, 0.15);
+        }
+
+        .brand-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .brand-logo span {
+            color: #38bdf8;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+
+        .error-banner {
+            display: none;
+            background: rgba(225, 29, 72, 0.15);
+            border: 1px solid #fb7185;
+            color: #fda4af;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+            background: rgba(30, 41, 59, 1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 6px;
+            background: linear-gradient(90deg, #0284c7, #6366f1);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.5);
+        }
+
+        /* Featured Artist / Background Artwork Credit Badge */
+        .artist-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 24px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            padding: 10px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+        }
+
+        .artist-badge .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: #a855f7;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #a855f7;
+        }
+
+        .artist-badge strong {
+            color: #ffffff;
+            display: block;
+            font-size: 0.82rem;
+        }
+
+        .artist-badge span {
+            color: #94a3b8;
+            font-size: 0.72rem;
+        }
+    </style>
 </head>
 <body>
-    <h2>Login to GameVault</h2>
-    <form action="login" method="post">
-        <label>Username:</label><br>
-        <input type="text" name="username" required><br><br>
-        
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
-        
-        <button type="submit">Login</button>
-    </form>
+
+    <div class="login-container">
+        <div class="brand-logo">GAME<span>VAULT</span></div>
+        <p class="subtitle">Sign in to access your digital library</p>
+
+        <div id="error-box" class="error-banner">
+            Invalid username or password. Please try again.
+        </div>
+
+        <form action="login" method="post">
+            <div class="form-group">
+                <label for="username">Gamer ID / Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="login-btn">ENTER VAULT →</button>
+        </form>
+    </div>
+
+    <!-- Featured Artist & Visual Showcase Pill -->
+    <div class="artist-badge">
+        <div class="pulse-dot"></div>
+        <div>
+            <strong>Featured Theme: Cyber Arena</strong>
+            <span>Artwork & Synthwave Mix • Season 2027</span>
+        </div>
+    </div>
+
+    <script>
+        // Show error message if login failed
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('error')) {
+            document.getElementById('error-box').style.display = 'block';
+        }
+    </script>
+
 </body>
 </html>
