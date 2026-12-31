@@ -35,8 +35,9 @@ public class AuthController {
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/login.html";
+        return "redirect:/logout.html";
     }
+
 
     // Simple REST API endpoint to verify backend is active
     @GetMapping("/api/status")
