@@ -50,21 +50,37 @@
 
     </dependencies>
 
-    <build>
-        <finalName>GAMEVAULT</finalName>
 
-        <plugins>
+<build>
+    
+    <finalName>GAMEVAULT</finalName>
 
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <mainClass>com.gamevault.GamevaultApplication</mainClass>
-                </configuration>
-            </plugin>
+    <plugins>
 
-        </plugins>
-    </build>
+        <!-- Spring Boot Plugin -->
+        <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <configuration>
+                <mainClass>com.gamevault.GamevaultApplication</mainClass>
+            </configuration>
+        </plugin>
+
+        <!-- WAR Plugin -->
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-war-plugin</artifactId>
+            <version>3.4.0</version>
+            <configuration>
+                <warSourceDirectory>
+                    src/main/GAMEVAULT
+                </warSourceDirectory>
+                <failOnMissingWebXml>false</failOnMissingWebXml>
+            </configuration>
+        </plugin>
+
+    </plugins>
+</build>
 
 </project>
 
