@@ -107,7 +107,28 @@
 			      <p>Independent game catalogue. Not affiliated with game publishers.</p>
 		</footer>
 
+		<a href="logout">
+    		<button type="button">Logout</button>
+		</a>
+
 		<script src="script.js"></script>
+
+		<p id="welcome-msg"></p>
+<a href="logout"><button type="button">Logout</button></a>
+
+		<script>
+			fetch('api/status')
+				.then(response => response.json())
+				.then(data => {
+					if (data.loggedInUser === 'Guest') {
+						window.location.href = 'login.html';
+					} else {
+						document.getElementById('welcome-msg').innerText = 'Logged in as: ' + data.loggedInUser;
+					}
+				});
+		</script>
+
+
 	</body>
 </html>
 
