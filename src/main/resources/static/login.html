@@ -18,12 +18,12 @@
         html, body {
             height: 100%;
             background-color: #05070f;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             color: #ffffff;
             overflow: hidden;
         }
 
-        /* Full-Screen High-End Gaming Backdrop */
+        /* Deep Cyber Gaming Backdrop */
         .bg-scene {
             position: fixed;
             inset: 0;
@@ -48,7 +48,6 @@
             z-index: 0;
         }
 
-        /* Main Split-Screen Launcher GUI */
         .launcher-wrapper {
             position: relative;
             z-index: 2;
@@ -64,17 +63,17 @@
             grid-template-columns: 1.15fr 1fr;
             width: 100%;
             max-width: 980px;
-            min-height: 560px;
-            background: rgba(11, 16, 30, 0.85);
+            min-height: 550px;
+            background: rgba(11, 16, 30, 0.88);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(56, 189, 248, 0.3);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(56, 189, 248, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), 0 0 40px rgba(56, 189, 248, 0.18);
         }
 
-        /* Left Side: Visual Art & Featured Artist Panel */
+        /* Left Side: Gaming Art & Featured Artist */
         .art-panel {
             position: relative;
             padding: 40px;
@@ -82,17 +81,17 @@
             flex-direction: column;
             justify-content: space-between;
             background:
-                linear-gradient(to top, rgba(5, 7, 15, 0.96) 10%, rgba(5, 7, 15, 0.3) 60%, rgba(225, 29, 72, 0.25) 100%),
+                linear-gradient(to top, rgba(5, 7, 15, 0.96) 12%, rgba(5, 7, 15, 0.35) 60%, rgba(225, 29, 72, 0.25) 100%),
                 url('https://unsplash.com') center/cover no-repeat;
             border-right: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .season-pill {
             align-self: flex-start;
-            background: rgba(225, 29, 72, 0.85);
+            background: rgba(225, 29, 72, 0.9);
             color: #fff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 700;
             letter-spacing: 1.5px;
             padding: 6px 14px;
@@ -120,12 +119,11 @@
             margin-bottom: 24px;
         }
 
-        /* Featured Artist Audio Widget */
         .artist-card {
             display: flex;
             align-items: center;
             gap: 14px;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(15, 23, 42, 0.88);
             border: 1px solid rgba(168, 85, 247, 0.45);
             padding: 12px 16px;
             border-radius: 14px;
@@ -181,7 +179,7 @@
 
         .brand-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.75rem;
+            font-size: 1.8rem;
             font-weight: 900;
             letter-spacing: 1.5px;
         }
@@ -225,7 +223,7 @@
             width: 100%;
             padding: 14px 16px;
             background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(148, 163, 184, 0.25);
+            border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 12px;
             color: #ffffff;
             font-size: 0.95rem;
@@ -281,7 +279,7 @@
 
                 <div class="art-hero-text">
                     <h2>ENTER THE<br><span>ULTIMATE ARENA</span></h2>
-                    <p>Stream, collect, and launch AAA titles with curated synthwave & orchestral soundtracks.</p>
+                    <p>Stream, collect, and launch AAA titles with curated synthwave &amp; orchestral soundtracks.</p>
 
                     <div class="artist-card">
                         <div class="equalizer">
@@ -307,3 +305,6 @@
                     </svg>
                     <div class="brand-title">GAME<span>VAULT</span></div>
                 </div>
+
+                <p class="form-subtitle">Sign in with your Gamer ID to access the store</p>
+
