@@ -12,6 +12,12 @@ import java.util.Map;
 @Controller
 public class AuthController {
 
+    // Handles GET /GAMEVAULT/ (root URL)
+    @GetMapping("/")
+    public String home() {
+        return "forward:/login.html"; // Change to "forward:/index.html" if you want index.html first
+    }
+
     // Handles POST /GAMEVAULT/login from login.html
     @PostMapping("/login")
     public String login(@RequestParam String username,
